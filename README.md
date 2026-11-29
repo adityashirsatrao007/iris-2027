@@ -47,8 +47,12 @@ Requires Python 3.10 or newer. From the repository root:
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -c constraints.txt
 ```
+
+`constraints.txt` pins the versions recorded in `results/ENVIRONMENT.json`
+when the reported results were produced. Omit it only when intentionally
+testing newer libraries.
 
 Put images under `data/raw/original`, `data/raw/restored`, and `data/raw/generated`. Then:
 
