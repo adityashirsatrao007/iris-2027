@@ -96,6 +96,45 @@ qualitative demonstration; the fixed paired results in `docs/RESULTS.md`
 remain the authoritative measurements. Uploaded history is local and excluded
 from Git.
 
+## HTTP inference service
+
+`service/` is a small FastAPI wrapper for one-image inference. It is separate
+from the evaluation protocol: the service answers "what does this image look
+like to the detector", while `docs/RESULTS.md` remains the authoritative
+measurement.
+
+```powershell
+python -m pip install -r requirements-service.txt
+uvicorn service.app:app --port 8000
+```
+
+```bash
+curl -s http://127.0.0.1:8000/health
+curl -s --data-binary @image.png -H "content-type: image/png" \
+     http://127.0.0.1:8000/predict
+```
+
+The default backend is `none`: `/health` returns `200` with
+`model_loaded: false`, and `/predict` returns `503` rather than inventing a
+score. To serve the probe, mount the joblib checkpoint and set
+`IRIS27_DETECTOR=probe` and `IRIS27_PROBE_PATH` (see `.env.example`-style
+variables in `docs/ARCHITECTURE.md`).
+
+The contract is enforced by `tests/test_service.py`: content-type allowlist,
+byte limit, empty and corrupt bodies, the model-less `503`, and a slow-model
+`504`. `docs/ARCHITECTURE.md` documents the request lifecycle and error codes;
+`docs/MODEL_CARD.md` states what the checkpoint is and is not.
+
+Build the container (no model artifacts needed):
+
+```bash
+docker build -t iris27-service .
+docker run -p 8000:8000 iris27-service
+```
+
+Add `--build-arg INSTALL_TORCH=true` only if the image must run the probe
+backend.
+
 ## Models
 
 Two training paths are provided:
@@ -163,10 +202,11 @@ These do not download model weights or require a GPU:
 ```powershell
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
-python -m ruff check iris27 projects tests
+python -m ruff check iris27 service projects tests
 ```
 
-CI runs the same commands on every push and pull request. Only the curated
+CI runs the same commands on every push and pull request, and a second job
+builds the `Dockerfile` and probes `/health` in the container. Only the curated
 evidence files in `results/` are tracked; datasets, weights, uploads, and
 generated artifacts stay untracked.
 
@@ -176,7 +216,9 @@ generated artifacts stay untracked.
 |---|---|
 | `iris27/` | reusable data, metrics, and seeding code |
 | `scripts/` | data preparation, training, evaluation, demo |
-| `docs/` | protocol, results, limitations, audit |
+| `service/` | FastAPI inference service (bounded input, structured errors) |
+| `Dockerfile` | slim service image; optional CPU torch for the probe backend |
+| `docs/` | protocol, results, limitations, architecture, model card, audit |
 | `projects/` | RAG evaluation lab and MCP provenance server |
 | `tests/` | fast checks that run in CI |
 | `paper/` | LaTeX source and figures |
