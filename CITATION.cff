@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "IRIS 27: Image Provenance Research Project"
+message: "If you use this work, please cite it."
+type: software
+authors:
+  - family-names: Shirsatrao
+    given-names: Aditya
+version: 0.1.0
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/adityashirsatrao007/iris-2027"

@@ -7,9 +7,9 @@ import torch
 from torch.utils.data import DataLoader
 from torchvision import models, transforms
 sys.path.insert(0, str(Path(__file__).parents[1]))
-from src.data import ImageManifest
-from src.metrics import classification_metrics
-from src.common import save_json
+from iris27.data import ImageManifest
+from iris27.metrics import classification_metrics
+from iris27.common import save_json
 
 p = argparse.ArgumentParser()
 p.add_argument("--manifest", required=True); p.add_argument("--output", required=True)

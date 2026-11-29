@@ -1,5 +1,14 @@
 # IRIS 27 Image Provenance Research Project
 
+> **AI engineering portfolio:** reproducible multimodal evaluation, safe model
+> auditing, and production-oriented interfaces.
+
+[![Quality](https://github.com/adityashirsatrao007/iris-2027/actions/workflows/quality.yml/badge.svg)](https://github.com/adityashirsatrao007/iris-2027/actions/workflows/quality.yml)
+
+IRIS is the flagship research project. Runnable companion projects are in
+[`projects/`](projects/README.md): an offline RAG evaluation lab and a
+read-only MCP provenance server.
+
 Reproducible code for **Original, Restored, or Generated: Image Restoration Pushes Authentic Photographs into the AI-Generated Class**.
 
 This is an evaluation harness first, and a trainable three-class model second. It never writes invented accuracy values; results are computed only from supplied images and checkpoints.
@@ -33,9 +42,12 @@ the very large false-positive rates claimed in the source abstract. See
 
 ## Setup
 
+Requires Python 3.10 or newer. From the repository root:
+
 ```powershell
-cd "C:\Users\aditya\Documents\Default Project"
-& "C:\Users\aditya\documents-toolkit\.venv\Scripts\python.exe" -m pip install -r requirements.txt
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
 Put images under `data/raw/original`, `data/raw/restored`, and `data/raw/generated`. Then:
@@ -65,7 +77,7 @@ image, creates a Real-ESRGAN preview, and displays the frozen three-class probe
 alongside the released CNNSpot synthetic probability:
 
 ```powershell
-& .\.venv-cuda\Scripts\python.exe -m pip install -r requirements.txt
+python -m pip install -r requirements.txt
 .\scripts\launch_demo.ps1 -Device cuda
 ```
 
@@ -139,6 +151,31 @@ Headline numbers for the reproducible 224-pixel probe:
 Unseen-generator mean AUROC: 0.978. The central abstract claim (restoration
 inflating the false-positive rate) is **not** reproduced; see the official
 CNNSpot and UnivFD audit in [`docs/RESULTS.md`](docs/RESULTS.md).
+
+## Development checks
+
+These do not download model weights or require a GPU:
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python -m ruff check iris27 projects tests
+```
+
+CI runs the same commands on every push and pull request. Only the curated
+evidence files in `results/` are tracked; datasets, weights, uploads, and
+generated artifacts stay untracked.
+
+## Repository layout
+
+| Path | Purpose |
+|---|---|
+| `iris27/` | reusable data, metrics, and seeding code |
+| `scripts/` | data preparation, training, evaluation, demo |
+| `docs/` | protocol, results, limitations, audit |
+| `projects/` | RAG evaluation lab and MCP provenance server |
+| `tests/` | fast checks that run in CI |
+| `paper/` | LaTeX source and figures |
 
 ## Scientific safeguards
 

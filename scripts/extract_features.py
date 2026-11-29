@@ -10,7 +10,7 @@ from torch.utils.data import DataLoader
 from torchvision import models, transforms
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
-from src.data import ImageManifest
+from iris27.data import ImageManifest
 
 LABELS = {"original": 0, "restored": 1, "generated": 2}
 GENERATORS = ("biggan", "vqdm", "glide", "adm")

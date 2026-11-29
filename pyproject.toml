@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iris-27"
+version = "0.1.0"
+description = "Reproducible evaluation of restoration-induced image provenance errors"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Aditya Shirsatrao"}]
+
+[tool.setuptools]
+packages = ["iris27"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "projects"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = ["external", "submission", "tools"]

@@ -1,0 +1,2 @@
+{"question":"What does IRIS measure?","answer":"restoration provenance errors","contexts":["IRIS measures restoration-induced provenance errors in authentic photographs.","The project uses paired original and restored images."]}
+{"question":"Which metric is reported?","answer":"macro F1","contexts":["The report includes macro-F1, calibration, and AUROC.","Accuracy alone is insufficient."]}

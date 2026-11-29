@@ -9,9 +9,9 @@ from torch.utils.data import DataLoader
 from sklearn.model_selection import GroupShuffleSplit
 from torchvision import models, transforms
 sys.path.insert(0, str(Path(__file__).parents[1]))
-from src.common import seed_everything, save_json
-from src.data import ImageManifest
-from src.metrics import classification_metrics
+from iris27.common import seed_everything, save_json
+from iris27.data import ImageManifest
+from iris27.metrics import classification_metrics
 
 p = argparse.ArgumentParser()
 p.add_argument("--manifest", required=True)

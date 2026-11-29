@@ -8,7 +8,11 @@ data/genimage_same_benchmark/
 data/raw/postprocessed/
 data/models/
 data/weights/
-results/
+results/**
+!results/publication_metrics.json
+!results/detector_audit_summary.json
+!results/probe_224_seed_summary.json
+!results/cnnspot_official_*.csv
 checkpoints/
 *.pth
 *.pt
@@ -24,3 +28,12 @@ tools/colab/target.json
 external/
 tools/Turnitout-Humanizer/
 data/official_models/
+.coverage
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+data/manifest.csv
+tools/tectonic/
+opencode-pair-qr.png
+*.qr.png

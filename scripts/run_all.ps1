@@ -1,6 +1,6 @@
 # Full reproduction pipeline. Run from the project root.
 $ErrorActionPreference = "Stop"
-$py = "C:\Users\aditya\documents-toolkit\.venv\Scripts\python.exe"
+$py = if ($env:PYTHON) { $env:PYTHON } else { (Get-Command python -ErrorAction Stop).Source }
 $env:HF_HUB_DOWNLOAD_TIMEOUT = "180"
 $env:HF_HUB_ETAG_TIMEOUT = "180"
 
