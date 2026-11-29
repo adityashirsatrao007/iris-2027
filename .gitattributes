@@ -7,3 +7,5 @@
 *.zip binary
 *.pth binary
 *.pt binary
+paper/** linguist-documentation
+submission/** linguist-documentation
